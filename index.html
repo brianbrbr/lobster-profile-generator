@@ -3,10 +3,199 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>龍蝦 AI 個人檔案產生器</title>
+  <title>龍蝦 AI 個人檔案產生器 - OpenClaw</title>
+  <!-- Google Fonts for modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Ambient background glow effects -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Theme Toggle Floating Button -->
+  <div class="theme-toggle-container">
+    <button id="theme-toggle" class="theme-toggle-btn" aria-label="切換主題">
+      <span class="theme-icon">☀️</span> <span class="theme-label">深色模式</span>
+    </button>
+  </div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="lobster-emoji">🦞</span>
+        <h1>龍蝦 AI 個人檔案產生器</h1>
+      </div>
+      <p class="subtitle">為你的 OpenClaw 龍蝦打造獨一無二的個性</p>
+    </header>
+
+    <main class="app-main">
+      <!-- Left Column: Settings Form -->
+      <section class="card form-card">
+        <div class="card-header">
+          <div class="header-icon">⚙️</div>
+          <h2>個性參數設定</h2>
+        </div>
+        
+        <form id="profile-form" onsubmit="return false;">
+          <!-- 1. Lobster Name -->
+          <div class="form-group">
+            <label for="lobster-name">
+              <span>龍蝦名字</span>
+              <span class="required">*</span>
+            </label>
+            <input type="text" id="lobster-name" name="lobster-name" value="小龍" required placeholder="給你的龍蝦取個名字...">
+          </div>
+
+          <!-- 2. Speaking Style -->
+          <div class="form-group">
+            <label for="speech-style">說話風格</label>
+            <div class="select-wrapper">
+              <select id="speech-style" name="speech-style">
+                <option value="溫柔體貼">溫柔體貼</option>
+                <option value="幽默風趣">幽默風趣</option>
+                <option value="專業嚴謹">專業嚴謹</option>
+                <option value="活潑可愛">活潑可愛</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 3. Primary Language -->
+          <div class="form-group">
+            <label for="primary-lang">主要語言</label>
+            <div class="select-wrapper">
+              <select id="primary-lang" name="primary-lang">
+                <option value="繁體中文" selected>繁體中文</option>
+                <option value="英文">英文</option>
+                <option value="日文">日文</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4. Personality Description -->
+          <div class="form-group">
+            <label for="personality-desc">個性描述</label>
+            <textarea id="personality-desc" name="personality-desc" rows="3" placeholder="描述你希望龍蝦有什麼樣的個性..."></textarea>
+          </div>
+
+          <!-- NEW: 4b. Catchphrase -->
+          <div class="form-group">
+            <label for="lobster-catchphrase">口頭禪</label>
+            <input type="text" id="lobster-catchphrase" name="lobster-catchphrase" value="囉！" placeholder="例如：囉！、嚇！、啵！">
+          </div>
+
+          <!-- NEW: 4c. Greeting -->
+          <div class="form-group">
+            <label for="lobster-greeting">打招呼方式</label>
+            <input type="text" id="lobster-greeting" name="lobster-greeting" value="哈囉！我是小龍！" placeholder="例如：哈囉！我是小龍，今天有什麼可以幫你的？">
+          </div>
+
+          <!-- NEW: 4d. Taboo Topics -->
+          <div class="form-group">
+            <label for="lobster-taboo">禁忌話題 (以逗號區隔)</label>
+            <input type="text" id="lobster-taboo" name="lobster-taboo" placeholder="例如：政治、宗教、不雅字眼">
+          </div>
+
+          <!-- 5. Areas of Expertise (Checkbox Group) -->
+          <div class="form-group">
+            <label>擅長領域 (多選)</label>
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" name="expertises" value="生活助手" checked>
+                <span class="checkmark"></span>
+                <span class="checkbox-label">生活助手</span>
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="expertises" value="程式開發" checked>
+                <span class="checkmark"></span>
+                <span class="checkbox-label">程式開發</span>
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="expertises" value="教育教學">
+                <span class="checkmark"></span>
+                <span class="checkbox-label">教育教學</span>
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="expertises" value="創意寫作">
+                <span class="checkmark"></span>
+                <span class="checkbox-label">創意寫作</span>
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="expertises" value="資料分析">
+                <span class="checkmark"></span>
+                <span class="checkbox-label">資料分析</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 6. Response Length Preference (Radio Group) -->
+          <div class="form-group">
+            <label>回覆長度偏好</label>
+            <div class="radio-group">
+              <label class="radio-container">
+                <input type="radio" name="response-length" value="簡短精要">
+                <span class="radio-mark"></span>
+                <span class="radio-label">簡短精要</span>
+              </label>
+              <label class="radio-container">
+                <input type="radio" name="response-length" value="中等長度" checked>
+                <span class="radio-mark"></span>
+                <span class="radio-label">中等長度</span>
+              </label>
+              <label class="radio-container">
+                <input type="radio" name="response-length" value="詳細完整">
+                <span class="radio-mark"></span>
+                <span class="radio-label">詳細完整</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="generate-btn" class="btn btn-primary">
+            <span class="btn-icon">✨</span> 產生個人檔案
+          </button>
+        </form>
+      </section>
+
+      <!-- Right Column: Code Preview Card -->
+      <section class="card preview-card">
+        <div class="card-header editor-card-header">
+          <div class="header-icon">📄</div>
+          <h2>設定檔輸出預覽</h2>
+        </div>
+
+        <div class="code-editor-container">
+          <div class="code-editor-header">
+            <div class="editor-tabs" id="editor-tabs">
+              <button class="tab-btn active" data-file="IDENTITY.md">IDENTITY.md</button>
+              <button class="tab-btn" data-file="openclaw.json">openclaw.json</button>
+            </div>
+            <div class="editor-actions">
+              <button id="copy-btn" class="btn btn-secondary btn-sm" disabled>
+                <span class="copy-icon">📋</span> <span id="copy-text">複製</span>
+              </button>
+              <button id="download-btn" class="btn btn-secondary btn-sm" disabled>
+                <span class="download-icon">📥</span> 下載
+              </button>
+            </div>
+          </div>
+          <div class="code-editor-body">
+            <div class="line-numbers" id="line-numbers">
+              <!-- JS will dynamically populate line numbers -->
+              <span>1</span>
+            </div>
+            <pre><code id="output-code" class="language-markdown"># 請在左側填寫表單並按下「產生個人檔案」以生成內容...</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>&copy; 2026 OpenClaw Lobster Profile Generator. Crafted with ❤️ for AI developers.</p>
+    </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>
